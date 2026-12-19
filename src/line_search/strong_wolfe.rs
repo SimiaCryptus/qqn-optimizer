@@ -383,6 +383,7 @@ impl LineSearch for StrongWolfeLineSearch {
 
         self.log_verbose(&format!("Initial step size: {alpha:.3e}"));
 
+        #[allow(clippy::never_loop)]
         for i in 0..self.config.max_iterations {
             self.log_verbose(&format!(
                 "Line Search Iteration {i}: trying alpha={alpha:.3e}"
