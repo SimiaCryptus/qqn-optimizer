@@ -1392,6 +1392,7 @@ mod tests {
     use crate::benchmarks::analytic_functions::*;
     use crate::benchmarks::ml_problems::*;
     use crate::benchmarks::mnist::*;
+    #[cfg(feature = "onednn")]
     use crate::benchmarks::mnist_onednn::*;
     use rand::{rngs::StdRng, SeedableRng};
 

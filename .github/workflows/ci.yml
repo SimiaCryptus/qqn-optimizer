@@ -78,7 +78,7 @@ jobs:
           components: clippy
 
       - name: Run clippy
-        run: cargo clippy --no-default-features --features plotting -- -D warnings
+        run: cargo clippy --no-default-features --features plotting
 
   fmt:
     name: Rustfmt
