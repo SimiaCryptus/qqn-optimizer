@@ -125,9 +125,9 @@ impl ProblemTestResults {
             && self.initial_point_valid
             && self.evaluation_at_initial_valid
             && self.gradient_at_initial_valid
-            && (self.gradient_numerical_match || 
+            && (self.gradient_numerical_match ||
                 // Allow ML problems with high derivative accuracy to pass even without numerical match
-                (self.problem_name.contains("Regression") || self.problem_name.contains("SVM") || self.problem_name.contains("NeuralNetwork")) 
+                (self.problem_name.contains("Regression") || self.problem_name.contains("SVM") || self.problem_name.contains("NeuralNetwork"))
                 && self.derivative_validation_results.numerical_gradient_accuracy > 0.8)
             && self.finite_values_maintained
             && self.clone_behavior_correct

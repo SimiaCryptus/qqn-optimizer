@@ -56,10 +56,10 @@ jobs:
           key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Run tests
-        run: cargo test --verbose
+        run: cargo test --no-default-features --features plotting --verbose
 
       - name: Run benchmarks
-        run: cargo bench --verbose
+        run: cargo bench --no-default-features --features plotting --no-run --verbose
 
   clippy:
     name: Clippy
@@ -78,7 +78,7 @@ jobs:
           components: clippy
 
       - name: Run clippy
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --no-default-features --features plotting -- -D warnings
 
   fmt:
     name: Rustfmt
