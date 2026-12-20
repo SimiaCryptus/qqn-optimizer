@@ -74,7 +74,7 @@ pub fn init_logging_with_mode(compact: bool, debug: bool) -> Result<()> {
     let registry = tracing_subscriber::registry().with(env_filter);
 
     if compact {
-        registry
+        let _ = registry
             .with(
                 tracing_subscriber::fmt::layer()
                     .without_time()
@@ -85,13 +85,9 @@ pub fn init_logging_with_mode(compact: bool, debug: bool) -> Result<()> {
                     .with_file(false)
                     .with_line_number(false),
             )
-            .try_init()
-            .map_err(|e| anyhow::anyhow!("Failed to initialize logging: {}", e))?;
+            .try_init();
     } else {
-        registry
-            .with(tracing_subscriber::fmt::layer())
-            .try_init()
-            .map_err(|e| anyhow::anyhow!("Failed to initialize logging: {}", e))?;
+        let _ = registry.with(tracing_subscriber::fmt::layer()).try_init();
     }
 
     Ok(())
