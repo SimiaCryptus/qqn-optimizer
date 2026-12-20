@@ -164,7 +164,7 @@ pub struct GDConfig {
 impl Default for GDConfig {
     fn default() -> Self {
         Self {
-            name: "GD-Strict".to_string(),
+            name: "GD".to_string(),
             learning_rate: 0.01,
             momentum: 0.0,
             weight_decay: 0.0,
@@ -200,7 +200,7 @@ impl GDConfig {
     pub fn strict() -> Self {
         Self {
             learning_rate: 0.001,
-            name: "GD-Debug".to_string(),
+            name: "GD-Strict".to_string(),
             momentum: 0.0,
             weight_decay: 0.0,
             nesterov: false,

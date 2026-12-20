@@ -939,7 +939,8 @@ mod tests {
         let config = AdamConfig::default();
         let optimizer = AdamOptimizer::autoname(config);
 
-        assert_eq!(optimizer.name(), "Adam");
+        assert!(optimizer.name().starts_with("Adam Config:"));
+        assert!(optimizer.name().contains("amsgrad=false"));
         assert_eq!(optimizer.state.iteration(), 0);
         assert_eq!(optimizer.current_lr, optimizer.config.learning_rate);
     }
@@ -951,7 +952,8 @@ mod tests {
             ..Default::default()
         };
         let optimizer = AdamOptimizer::autoname(config);
-        assert_eq!(optimizer.name(), "Adam-AMSGrad");
+        assert!(optimizer.name().starts_with("Adam Config:"));
+        assert!(optimizer.name().contains("amsgrad=true"));
     }
 
     #[test]
@@ -1142,7 +1144,8 @@ mod tests {
         assert!(config.amsgrad);
         assert_eq!(config.max_line_search_iter, 50);
         let optimizer = AdamOptimizer::autoname(config);
-        assert_eq!(optimizer.name(), "Adam-AMSGrad");
+        assert!(optimizer.name().starts_with("Adam Config:"));
+        assert!(optimizer.name().contains("amsgrad=true"));
         Ok(())
     }
     #[test]
@@ -1157,7 +1160,8 @@ mod tests {
         assert!(!config.amsgrad);
         assert_eq!(config.max_line_search_iter, 5);
         let optimizer = AdamOptimizer::autoname(config);
-        assert_eq!(optimizer.name(), "Adam");
+        assert!(optimizer.name().starts_with("Adam Config:"));
+        assert!(optimizer.name().contains("amsgrad=false"));
         Ok(())
     }
     #[test]

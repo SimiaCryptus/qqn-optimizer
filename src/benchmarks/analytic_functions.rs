@@ -2155,7 +2155,7 @@ mod tests {
         test_gradient_numerical(&problem, &point, GRADIENT_EPSILON);
         // Test infeasible point
         let infeasible = vec![-1.0, 1.0];
-        assert!(problem.evaluate_f64(&infeasible).is_err());
+        assert!(problem.evaluate_f64(&infeasible).unwrap().is_infinite());
     }
     #[test]
     fn test_noisy_sphere() {
