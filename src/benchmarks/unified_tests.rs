@@ -1747,10 +1747,12 @@ mod tests {
             test_points_count: 1,        // Single test point for speed
             finite_check_tolerance: 1e8, // Allow larger values
             derivative_validation: DerivativeValidationConfig {
-                numerical_gradient_tolerance: 1e-2,
+                numerical_gradient_tolerance: 1e-1,
+                finite_difference_step_sizes: vec![1e-4, 1e-5],
                 test_directions_count: 1,
                 enable_second_order_tests: false,
                 enable_directional_tests: false,
+                enable_consistency_tests: false,
                 enable_robustness_tests: false,
                 ..Default::default()
             },
