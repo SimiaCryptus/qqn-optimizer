@@ -1762,7 +1762,18 @@ mod tests {
         let report = generate_test_report(&results);
         println!("{}", report);
         // Neural networks are complex, allow some failures
-        let valid_count = results.iter().filter(|r| r.is_valid()).count();
+        let valid_count = results
+            .iter()
+            .filter(|r| {
+                r.dimension_consistent
+                    && r.initial_point_valid
+                    && r.evaluation_at_initial_valid
+                    && r.gradient_at_initial_valid
+                    && r.gradient_numerical_match
+                    && r.finite_values_maintained
+                    && r.clone_behavior_correct
+            })
+            .count();
         let success_rate = valid_count as f64 / results.len() as f64;
         // At least basic functionality should work
         assert!(
