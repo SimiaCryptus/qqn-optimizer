@@ -40,7 +40,14 @@ async fn test_report_generator_complete_pipeline() -> anyhow::Result<()> {
     assert!(output_dir.exists(), "Output directory should exist");
 
     // Check for expected subdirectories
-    let expected_dirs = ["reports", "data", "convergence", "plots", "latex"];
+    let expected_dirs = [
+        "reports",
+        "data",
+        "data/convergence",
+        "plots",
+        "plots/convergence",
+        "latex",
+    ];
     for dir_name in &expected_dirs {
         let dir_path = output_dir.join(dir_name);
         assert!(
