@@ -85,7 +85,7 @@ fn test_summary_statistics_report_content() {
     };
     let csv_content = report.generate_content(&data_refs, &csv_config).unwrap();
     assert!(csv_content.contains("Problem_Family,Optimizer"));
-    assert!(csv_content.contains("Convex Unimodal"));
+    assert!(csv_content.contains("Sphere"));
 }
 
 #[test]
